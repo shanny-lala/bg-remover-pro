@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Supprimez l'arrière-plan de vos images en un clic grâce à l'IA.">
+    <title>BG Remover Pro – Suppression d'arrière-plan IA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Background particles -->
+    <div class="bg-gradient"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Top Header -->
+    <header class="top-header">
+        <div class="logo">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="url(#grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#818cf8"/><stop offset="100%" stop-color="#c084fc"/></linearGradient></defs>
+                <rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/>
+            </svg>
+            <span>BG Remover <span class="pro-badge">PRO</span></span>
+        </div>
+        <div class="header-tag">Propulsé par IA · 100% Local</div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="hero-text">
+            <h1>Supprimez l'arrière-plan<br><span class="gradient-text">en un seul clic</span></h1>
+            <p class="subtitle">Propulsé par l'IA — Résultats nets, rapides et professionnels.</p>
+        </div>
+
+        <div class="app-card">
+            <!-- Upload Zone -->
+            <div class="upload-section">
+                <div class="drop-area" id="dropArea">
+                    <div class="drop-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </div>
+                    <p class="drop-title">Glissez une image ici</p>
+                    <p class="drop-sub">ou <span class="drop-link">cliquez pour parcourir</span></p>
+                    <p class="drop-formats">PNG, JPG, WEBP · Max 20 Mo</p>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                </div>
+
+                <!-- Preview of selected image -->
+                <div id="previewSection" class="preview-section hidden">
+                    <div class="preview-label">Original</div>
+                    <div class="preview-img-wrap checkerboard">
+                        <img id="previewImg" src="" alt="Image originale">
+                    </div>
+                    <button id="changeBtn" class="change-btn">Changer l'image</button>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <div class="select-wrapper">
+                    <label for="formatSelect">Format de sortie</label>
+                    <div class="select-box">
+                        <svg class="select-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                        <select id="formatSelect">
+                            <option value="png">PNG — Fond Transparent</option>
+                            <option value="jpeg">JPEG — Fond Blanc</option>
+                            <option value="svg">SVG — Vectoriel</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button id="processBtn" class="process-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                    Traiter l'image
+                </button>
+            </div>
+
+            <!-- Progress Bar -->
+            <div id="progressSection" class="progress-section hidden">
+                <div class="progress-track">
+                    <div id="progressBar" class="progress-fill"></div>
+                </div>
+                <p id="statusText" class="status-text">Analyse de l'image en cours...</p>
+            </div>
+        </div>
+
+        <!-- Before / After Result -->
+        <div id="resultSection" class="result-section hidden">
+            <h2 class="result-title">Résultat</h2>
+            <div class="comparison-grid">
+                <div class="compare-card">
+                    <div class="compare-label">Avant</div>
+                    <div class="compare-img-wrap">
+                        <img id="beforeImg" src="" alt="Avant">
+                    </div>
+                </div>
+                <div class="compare-divider">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </div>
+                <div class="compare-card">
+                    <div class="compare-label">Après</div>
+                    <div id="afterImgWrap" class="compare-img-wrap checkerboard">
+                        <img id="afterImg" src="" alt="Après">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Dynamic Background Palette -->
+            <div class="bg-palette">
+                <p class="palette-title">Remplacement de Fond (Temps Réel) :</p>
+                <div class="color-options">
+                    <button class="color-btn active" data-color="transparent" style="background: repeating-conic-gradient(#ccc 0% 25%, transparent 0% 50%) 50% / 12px 12px;" title="Transparent"></button>
+                    <button class="color-btn" data-color="#ffffff" style="background: #ffffff; border: 1px solid #d1d5db;" title="Blanc e-commerce"></button>
+                    <button class="color-btn" data-color="#000000" style="background: #000000" title="Noir"></button>
+                    <button class="color-btn" data-color="#f87171" style="background: #f87171" title="Rouge"></button>
+                    <button class="color-btn" data-color="#34d399" style="background: #34d399" title="Vert"></button>
+                    <button class="color-btn" data-color="#60a5fa" style="background: #60a5fa" title="Bleu"></button>
+                    <button class="color-btn" data-color="#c084fc" style="background: #c084fc" title="Violet"></button>
+                    <div class="custom-color-wrapper">
+                        <input type="color" id="customColorPicker" value="#fbbf24" title="Couleur personnalisée">
+                    </div>
+                </div>
+            </div>
+
+            <button id="downloadAgainBtn" class="download-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Télécharger à nouveau
+            </button>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <span id="toastIcon">✅</span>
+        <span id="toastMsg">Téléchargement terminé !</span>
+    </div>
+
+    <footer class="footer">Construit avec Flask · rembg · ISNet AI</footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
