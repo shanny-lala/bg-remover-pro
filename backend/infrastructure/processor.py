@@ -8,16 +8,19 @@ from core.interfaces import ImageProcessorInterface
 class RembgProcessor(ImageProcessorInterface):
     def __init__(self):
         # Create the session ONCE at startup to avoid memory leaks and hanging requests
-        # Using standard u2net as isnet-general-use takes 40 seconds on slow hardware
-        self.session = new_session("u2net")
+        # Utilisation de isnet-general-use pour une qualité quasi-parfaite sur les logos
+        self.session = new_session("isnet-general-use")
 
     def remove_background(self, image_bytes: bytes):
-        # alpha_matting=True blocks the server for minutes on CPU-only machines.
-        # Using post_process_mask instead for clean edges at acceptable speed.
+        # Activation de l'alpha matting avec des seuils agressifs pour les arêtes propres
         result_bytes = remove(
             image_bytes,
             session=self.session,
-            post_process_mask=True
+            post_process_mask=True,
+            alpha_matting=True,
+            alpha_matting_foreground_threshold=240,
+            alpha_matting_background_threshold=10,
+            alpha_matting_erode_size=10
         )
         img = Image.open(io.BytesIO(result_bytes)).convert("RGBA")
         

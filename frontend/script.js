@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:5000/api/process";
+const API_URL = "https://shanny01-bg-remover-api.hf.space/api/process";
 
 // ─── Element Refs ────────────────────────────────────────
 const dropArea       = document.getElementById('dropArea');
