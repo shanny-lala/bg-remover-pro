@@ -1,3 +1,14 @@
+---
+title: Bg Remover Api
+emoji: 📊
+colorFrom: yellow
+colorTo: blue
+sdk: docker
+pinned: false
+license: mit
+short_description: 'Application pour enlever l''arriere plan des images '
+---
+
 # BG Remover Pro 
 
 > **Suppression d'arrière-plan par IA — Résultats nets, rapides et professionnels.**
