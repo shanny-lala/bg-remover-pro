@@ -29,7 +29,7 @@ let currentFormat    = 'png';
 let activeBgColor    = 'transparent';
 
 // ─── Toast ───────────────────────────────────────────────
-function showToast(message, icon = '✅', duration = 3500) {
+function showToast(message, icon = '', duration = 3500) {
     toastMsg.textContent = message;
     toastIcon.textContent = icon;
     toast.classList.remove('hidden');
@@ -132,7 +132,7 @@ changeBtn.addEventListener('click', () => {
 // ─── Process ─────────────────────────────────────────────
 processBtn.addEventListener('click', async () => {
     const file = fileInput.files[0];
-    if (!file) { showToast("Veuillez sélectionner une image d'abord", '⚠️', 2500); return; }
+    if (!file) { showToast("Veuillez sélectionner une image d'abord", '', 2500); return; }
 
     currentFormat = formatSelect.value;
     processBtn.disabled = true;
@@ -167,12 +167,12 @@ processBtn.addEventListener('click', async () => {
         finishProgress('Téléchargement en cours...');
         downloadResult();
 
-        setTimeout(() => showToast('Téléchargement terminé !', '✅', 3000), 600);
+        setTimeout(() => showToast('Téléchargement terminé !', '', 3000), 600);
 
     } catch (err) {
         console.error('[BG Remover]', err);
         resetProgress();
-        showToast(`Erreur : ${err.message}`, '❌', 4000);
+        showToast(`Erreur : ${err.message}`, '', 4000);
     } finally {
         processBtn.disabled = false;
     }
@@ -191,7 +191,7 @@ function downloadResult() {
 
     if (activeBgColor === 'transparent') {
         triggerDownload(currentBlobUrl, `bg_removed_${Date.now()}.png`);
-        showToast('Téléchargement lancé !', '⬇️', 2500);
+        showToast('Téléchargement lancé !', '', 2500);
         return;
     }
 
@@ -213,9 +213,9 @@ function downloadResult() {
         const dataUrl = canvas.toDataURL(formatStr, 0.95);
         
         triggerDownload(dataUrl, `bg_removed_colored_${Date.now()}.${ext}`);
-        showToast('Image colorisée téléchargée !', '🎨', 2500);
+        showToast('Image colorisée téléchargée !', '', 2500);
     };
-    img.onerror = () => showToast('Erreur lors du traitement couleur', '❌');
+    img.onerror = () => showToast('Erreur lors du traitement couleur', '');
     img.src = currentBlobUrl;
 }
 
