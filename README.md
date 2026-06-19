@@ -13,7 +13,23 @@ short_description: 'Application pour enlever l''arriere plan des images '
 
 > **Suppression d'arrière-plan par IA — Résultats nets, rapides et professionnels.**
 
-![Capture d'écran de l'interface principale](assets/screenshot.png)
+##  Aperçu de l'Application
+
+### Version Bureau (PC)
+<p align="center">
+  <img src="assets/capture%201.png" width="48%">
+  <img src="assets/capture%202.png" width="48%">
+  <img src="assets/capture%203.png" width="48%">
+  <img src="assets/capture%204.png" width="48%">
+</p>
+
+### Version Mobile
+<p align="center">
+  <img src="assets/mobile%201.jpg" width="23%">
+  <img src="assets/mobile%202.jpg" width="23%">
+  <img src="assets/mobile%203.jpg" width="23%">
+  <img src="assets/mobile%204.jpg" width="23%">
+</p>
 
 Une application web full-stack qui supprime automatiquement l'arrière-plan des images grâce au modèle IA **ISNet** (via `rembg`). L'interface glassmorphism moderne permet également de retoucher le résultat, changer le fond en temps réel et télécharger l'image dans plusieurs formats.
 
